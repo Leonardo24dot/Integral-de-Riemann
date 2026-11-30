@@ -1,0 +1,1505 @@
+\section{La integral como proceso de aproximación}
+\label{sec:construccion}
+
+% Fundamentar esta sección en el capítulo 13 de Spivak.
+% Añadir las referencias exactas a páginas y teoremas.
+
+\subsection{Particiones y refinamientos}
+
+
+\subsection{Sumas inferiores y superiores}
+
+
+
+\subsection{Integrales inferior y superior}
+
+
+\subsection{Criterio de integrabilidad}
+
+\begin{teorema}
+    Si $f$ está acotada en $[a,b]$, entonces $f$ es integrable en $[a,b]$ si y solo si $\forall\varepsilon>0$ existe una partición $P$ de $[a,b]$ tal que 
+    \[U(f,P)-L(f,P)< \varepsilon\]
+    
+\end{teorema}
+\begin{proof}
+    Supongamos que $\forall\varepsilon >0 $ existe una partición $P$ con $U(f,P)-L(f,P)< \varepsilon$. Como $\inf\{U(f,P')\}\leq U(f,P)$ y $\sup\{L(f,P')\geq L(f,P)\}$, entonces
+    \[\inf(U(f,P')-\sup\{L(f,P')\})< \varepsilon.\]
+    Por lo tanto, $\sup\{L(f,P')\}=\inf\{U(f,P')\}$ y por definición $f$ es integrable. Ahora si $f$ es integrable, entonces $\sup\{L(f,P')\}=\inf\{U(f,P')\}$, es decir que para todo $\varepsilon >0$ existen particiones $P'$ y $P''$, con 
+    \[U(f,P'')-L(f,P')< \varepsilon.\]
+    Sea $P=P'\cup P''$ partición que contiene a $P'$ y $P'$. Entonces, $P$ refina a $P',P''$, por lo tanto
+    \[U(f,P)\leq U(f,P''),\]
+    \[L(f,P)\geq L(f,P'').\]
+    Luego, 
+    \[U(f,P)-L(f,P)\leq U(f,P'')-L(f,P'')< \varepsilon.\]
+\end{proof}
+
+\begin{observacion}
+El criterio anterior proporciona una caracterización
+equivalente de la integrabilidad que evita trabajar
+directamente con supremos e ínfimos de conjuntos
+de sumas.
+
+En particular, basta construir una familia de
+particiones para las cuales la diferencia entre
+las sumas superiores e inferiores pueda hacerse
+arbitrariamente pequeña.
+\end{observacion}
+
+\subsection{Ejemplos de funciones integrables}
+
+\begin{ejemplo}[Una función discontinua integrable]
+Consideremos la función $f:[0,2]\to\R$ definida por
+
+\[
+f(x)=
+\begin{cases}
+1, & x=1,\\
+0, & x\neq 1.
+\end{cases}
+\]
+
+Sea $\varepsilon>0$ y consideremos una partición
+
+\[
+P=\{t_0,t_1,\ldots,t_n\}
+\]
+
+tal que, para algún índice $j$,
+
+\[
+t_{j-1}<1<t_j
+\]
+
+y
+
+\[
+t_j-t_{j-1}<\varepsilon.
+\]
+
+Para cada subintervalo de la partición tenemos
+
+\[
+m_i=
+\inf_{x\in[t_{i-1},t_i]}f(x)=0.
+\]
+
+Por otra parte,
+
+\[
+M_i=
+\sup_{x\in[t_{i-1},t_i]}f(x)
+=
+\begin{cases}
+1, & i=j,\\
+0, & i\neq j.
+\end{cases}
+\]
+
+Por consiguiente,
+
+\[
+L(f,P)=0
+\]
+
+y
+
+\[
+U(f,P)=t_j-t_{j-1}.
+\]
+
+De donde
+
+\[
+U(f,P)-L(f,P)
+=t_j-t_{j-1}
+<\varepsilon.
+\]
+
+Por el criterio de integrabilidad, $f$ es integrable.
+
+Además, como todas las sumas inferiores son iguales
+a cero, concluimos que
+
+\[
+\boxed{\int_0^2 f=0.}
+\]
+
+Este ejemplo muestra que la continuidad no es una
+condición necesaria para la integrabilidad.
+\end{ejemplo}
+
+
+\begin{ejemplo}[Integral de la función identidad]
+Consideremos la función
+
+\[
+f:[0,b]\to\R,
+\qquad
+f(x)=x,
+\]
+
+donde $b>0$.
+
+Para cada $n\in\N$, consideremos la partición uniforme
+
+\[
+P_n=
+\left\{
+0,\frac{b}{n},\frac{2b}{n},
+\ldots,\frac{(n-1)b}{n},b
+\right\}.
+\]
+
+Es decir,
+
+\[
+t_i=\frac{ib}{n},
+\qquad i=0,\ldots,n.
+\]
+
+La longitud de cada subintervalo es
+
+\[
+t_i-t_{i-1}=\frac{b}{n}.
+\]
+
+Como $f$ es creciente, se tiene que
+
+\[
+m_i=f(t_{i-1})=\frac{(i-1)b}{n}
+\]
+
+y
+
+\[
+M_i=f(t_i)=\frac{ib}{n}.
+\]
+
+Por lo tanto, la suma inferior correspondiente
+a $P_n$ es
+
+\[
+\begin{aligned}
+L(f,P_n)
+&=\sum_{i=1}^n m_i(t_i-t_{i-1})\\
+&=\sum_{i=1}^n
+\frac{(i-1)b}{n}\frac{b}{n}\\
+&=\frac{b^2}{n^2}\sum_{i=1}^n(i-1)\\
+&=\frac{b^2}{n^2}\frac{n(n-1)}{2}\\
+&=\frac{n-1}{n}\frac{b^2}{2}.
+\end{aligned}
+\]
+
+Análogamente, la suma superior es
+
+\[
+\begin{aligned}
+U(f,P_n)
+&=\sum_{i=1}^n M_i(t_i-t_{i-1})\\
+&=\frac{b^2}{n^2}\sum_{i=1}^n i\\
+&=\frac{b^2}{n^2}\frac{n(n+1)}{2}\\
+&=\frac{n+1}{n}\frac{b^2}{2}.
+\end{aligned}
+\]
+
+En consecuencia,
+
+\[
+\begin{aligned}
+U(f,P_n)-L(f,P_n)
+&=
+\left(
+\frac{n+1}{n}-\frac{n-1}{n}
+\right)\frac{b^2}{2}\\
+&=\frac{b^2}{n}.
+\end{aligned}
+\]
+
+Dado $\varepsilon>0$, basta elegir $n$ tal que
+
+\[
+n>\frac{b^2}{\varepsilon}
+\]
+
+para obtener
+
+\[
+U(f,P_n)-L(f,P_n)<\varepsilon.
+\]
+
+Por tanto, $f$ es integrable.
+
+Finalmente, puesto que
+
+\[
+\lim_{n\to\infty}L(f,P_n)
+=
+\lim_{n\to\infty}U(f,P_n)
+=
+\frac{b^2}{2},
+\]
+
+concluimos que
+
+\[
+\boxed{\int_0^b x\dd x=\frac{b^2}{2}.}
+\]
+\end{ejemplo}
+
+
+\begin{ejemplo}[Integral de la función cuadrática]
+Consideremos la función
+
+\[
+f:[0,b]\to\R,
+\qquad
+f(x)=x^2,
+\]
+
+donde $b>0$.
+
+Sea nuevamente $P_n$ la partición uniforme de
+$[0,b]$ en $n$ subintervalos.
+
+Como $f$ es creciente en $[0,b]$, tenemos
+
+\[
+m_i=\frac{(i-1)^2b^2}{n^2},
+\qquad
+M_i=\frac{i^2b^2}{n^2}.
+\]
+
+En consecuencia,
+
+\[
+\begin{aligned}
+L(f,P_n)
+&=\frac{b^3}{n^3}\sum_{i=1}^n(i-1)^2\\
+&=\frac{b^3}{n^3}\sum_{i=0}^{n-1}i^2.
+\end{aligned}
+\]
+
+Recordando la identidad
+
+\[
+\sum_{i=1}^k i^2
+=\frac{k(k+1)(2k+1)}{6},
+\]
+
+obtenemos
+
+\[
+L(f,P_n)
+=
+\frac{b^3}{6n^3}(n-1)n(2n-1).
+\]
+
+De manera análoga,
+
+\[
+\begin{aligned}
+U(f,P_n)
+&=\frac{b^3}{n^3}\sum_{i=1}^n i^2\\
+&=\frac{b^3}{6n^3}n(n+1)(2n+1).
+\end{aligned}
+\]
+
+La diferencia entre ambas sumas es
+
+\[
+\begin{aligned}
+U(f,P_n)-L(f,P_n)
+&=\frac{b^3}{n^3}
+\sum_{i=1}^n
+\left(i^2-(i-1)^2\right)\\
+&=\frac{b^3}{n^3}n^2\\
+&=\frac{b^3}{n}.
+\end{aligned}
+\]
+
+Por tanto,
+
+\[
+\lim_{n\to\infty}
+\left(U(f,P_n)-L(f,P_n)\right)=0.
+\]
+
+El criterio de integrabilidad implica que $f$
+es integrable.
+
+Además,
+
+\[
+\lim_{n\to\infty}L(f,P_n)
+=
+\lim_{n\to\infty}U(f,P_n)
+=
+\frac{b^3}{3}.
+\]
+
+En consecuencia,
+
+\[
+\boxed{\int_0^b x^2\dd x=\frac{b^3}{3}.}
+\]
+\end{ejemplo}
+
+
+Si $f$ es integrable en $[a,b]$, utilizaremos
+indistintamente las notaciones
+
+\[
+\int_a^b f
+\qquad\text{y}\qquad
+\int_a^b f(x)\dd x.
+\]
+
+La segunda notación permite expresar explícitamente
+la regla de correspondencia de la función que se
+pretende integrar.
+
+Por ejemplo,
+
+\[
+\int_a^b c\dd x=c(b-a),
+\]
+
+\[
+\int_a^b x\dd x=\frac{b^2-a^2}{2},
+\]
+
+y
+
+\[
+\int_a^b x^2\dd x=\frac{b^3-a^3}{3}.
+\]
+
+\begin{observacion}
+La variable de integración es una variable ligada.
+En particular, su elección no modifica el valor
+de la integral:
+
+\[
+\int_a^b f(x)\dd x
+=
+\int_a^b f(t)\dd t
+=
+\int_a^b f(y)\dd y.
+\]
+
+Debe distinguirse entre las variables ligadas
+por el operador de integración y los parámetros
+libres que intervienen en la expresión.
+\end{observacion}
+
+\begin{ejemplo}
+Consideremos la expresión
+
+\[
+\int_a^b(x+y)\dd x.
+\]
+
+En este caso, $x$ es la variable de integración,
+mientras que $y$ permanece constante respecto
+a dicha operación.
+
+Por las propiedades de linealidad de la integral,
+que demostraremos posteriormente,
+
+\[
+\begin{aligned}
+\int_a^b(x+y)\dd x
+&=\int_a^b x\dd x+\int_a^b y\dd x\\
+&=\frac{b^2-a^2}{2}+y(b-a).
+\end{aligned}
+\]
+
+Análogamente,
+
+\[
+\begin{aligned}
+\int_a^x(y+t)\dd y
+&=\int_a^x y\dd y+\int_a^x t\dd y\\
+&=\frac{x^2-a^2}{2}+t(x-a).
+\end{aligned}
+\]
+\end{ejemplo}
+
+\begin{ejemplo}[Integrales iteradas]
+Consideremos la expresión
+
+\[
+\int_a^b
+\left(
+\int_a^x(1+t)\dd z
+\right)\dd x.
+\]
+
+Como $1+t$ es constante respecto a $z$, tenemos
+
+\[
+\int_a^x(1+t)\dd z=(1+t)(x-a).
+\]
+
+Por consiguiente,
+
+\[
+\begin{aligned}
+\int_a^b
+\left(
+\int_a^x(1+t)\dd z
+\right)\dd x
+&=(1+t)\int_a^b(x-a)\dd x\\
+&=(1+t)
+\left(
+\frac{b^2-a^2}{2}-a(b-a)
+\right)\\
+&=\frac{(1+t)(b-a)^2}{2}.
+\end{aligned}
+\]
+\end{ejemplo}
+\section{Clases de funciones integrables}
+
+\begin{teorema}
+Sea $f:[a,b]\to\R$ una función continua.
+Entonces $f$ es integrable en $[a,b]$.
+\end{teorema}
+
+\begin{proof}
+Como $[a,b]$ es compacto y $f$ es continua,
+por el teorema de los valores extremos,
+$f$ es una función acotada.
+
+Sea $\varepsilon>0$.
+
+Por el teorema de Heine--Cantor, $f$ es
+uniformemente continua en $[a,b]$.
+
+Por lo tanto, existe $\delta>0$ tal que para
+cualesquiera $x,y\in[a,b]$,
+
+\[
+|x-y|<\delta
+\implies
+|f(x)-f(y)|
+<
+\frac{\varepsilon}{2(b-a)}.
+\]
+
+Consideremos una partición
+
+\[
+P=\{t_0,t_1,\ldots,t_n\}
+\]
+
+cuya norma satisface
+
+\[
+\norm{P}
+:=
+\max_{1\leq i\leq n}(t_i-t_{i-1})
+<\delta.
+\]
+
+Para cada $i=1,\ldots,n$, definimos
+
+\[
+m_i=\inf_{x\in[t_{i-1},t_i]}f(x)
+\]
+
+y
+
+\[
+M_i=\sup_{x\in[t_{i-1},t_i]}f(x).
+\]
+
+Por la continuidad de $f$ y la compacidad
+de cada subintervalo, existen puntos
+
+\[
+x_i,y_i\in[t_{i-1},t_i]
+\]
+
+tales que
+
+\[
+f(x_i)=m_i,
+\qquad
+f(y_i)=M_i.
+\]
+
+Como
+
+\[
+|x_i-y_i|
+\leq t_i-t_{i-1}
+<\delta,
+\]
+
+se deduce que
+
+\[
+M_i-m_i
+=
+|f(y_i)-f(x_i)|
+<
+\frac{\varepsilon}{2(b-a)}.
+\]
+
+En consecuencia,
+
+\[
+\begin{aligned}
+U(f,P)-L(f,P)
+&=
+\sum_{i=1}^n
+(M_i-m_i)(t_i-t_{i-1})\\
+&<
+\frac{\varepsilon}{2(b-a)}
+\sum_{i=1}^n(t_i-t_{i-1})\\
+&=
+\frac{\varepsilon}{2(b-a)}(b-a)\\
+&=\frac{\varepsilon}{2}\\
+&<\varepsilon.
+\end{aligned}
+\]
+
+Por el criterio de integrabilidad, concluimos
+que $f$ es integrable en $[a,b]$.
+\end{proof}
+
+\begin{observacion}
+Si denotamos por $\mathcal{R}([a,b])$ el conjunto
+de las funciones integrables en el sentido de
+Riemann, el teorema anterior establece la inclusión
+
+\[
+C([a,b],\R)
+\subseteq
+\mathcal{R}([a,b]).
+\]
+
+Esta inclusión es estricta, pues existen funciones
+discontinuas que son integrables, para ello veamos el siguiente ejemplo.
+\begin{ejemplo}[Función integrable no continua]
+    Consideremos la función $f:[0,2]\to\R$ definida por
+    \[
+    f(x)=
+    \begin{cases}
+        0, & 0\leq x<1,\\
+        1, & 1\leq x\leq 2.
+    \end{cases}
+    \]
+
+    Es claro que $f$ no es continua en $x=1$, pues
+    \[
+    \lim_{x\to 1^-}f(x)=0
+    \neq
+    1=\lim_{x\to 1^+}f(x).
+    \]
+
+    Sin embargo, veamos que $f$ es integrable en
+    $[0,2]$. Sea $\varepsilon>0$ y elijamos
+    \[
+    0<\delta<\min\{1,\varepsilon\}.
+    \]
+
+    Consideremos la partición
+    \[
+    P_\delta=\{0,1-\delta,1,2\}.
+    \]
+
+    Por la definición de las sumas inferiores y
+    superiores, tenemos que
+    \[
+    \begin{aligned}
+        L(f,P_\delta)
+        &=0(1-\delta)+0(\delta)+1(1)\\
+        &=1,
+    \end{aligned}
+    \]
+    mientras que
+    \[
+    \begin{aligned}
+        U(f,P_\delta)
+        &=0(1-\delta)+1(\delta)+1(1)\\
+        &=1+\delta.
+    \end{aligned}
+    \]
+
+    En consecuencia,
+    \[
+    U(f,P_\delta)-L(f,P_\delta)
+    =\delta<\varepsilon.
+    \]
+
+    Por el criterio de integrabilidad de Riemann,
+    $f$ es integrable en $[0,2]$. Además,
+    \[
+    1\leq\int_0^2 f(x)\,dx\leq 1+\delta.
+    \]
+
+    Como $\delta$ puede hacerse arbitrariamente
+    pequeño, concluimos que
+    \[
+    \int_0^2 f(x)\,dx=1.
+    \]
+\end{ejemplo}
+
+\begin{observacion}
+    El ejemplo anterior demuestra que la continuidad
+    es una condición suficiente, pero no necesaria,
+    para la integrabilidad de Riemann. En particular,
+    la inclusión
+    \[
+    C([a,b],\R)\subsetneq\mathcal{R}([a,b])
+    \]
+    es estricta para $a<b$.
+\end{observacion}
+\end{observacion}
+
+\section{Propiedades de la integral de Riemann}
+
+\subsection{Aditividad respecto al intervalo}
+
+\begin{teorema}
+Sean $a<c<b$ y $f:[a,b]\to\R$ una función acotada.
+
+Entonces $f$ es integrable en $[a,b]$ si y solamente
+si sus restricciones a los intervalos $[a,c]$ y
+$[c,b]$ son integrables.
+
+Además, cuando estas condiciones se satisfacen,
+
+\[
+\int_a^b f
+=
+\int_a^c f+\int_c^b f.
+\]
+\end{teorema}
+
+\begin{proof}
+Supongamos inicialmente que $f$ es integrable
+en $[a,b]$.
+
+Dado $\varepsilon>0$, existe una partición
+
+\[
+P=\{t_0,t_1,\ldots,t_n\}
+\]
+
+tal que
+
+\[
+U(f,P)-L(f,P)<\varepsilon.
+\]
+
+Podemos suponer, sin pérdida de generalidad,
+que $c\in P$, pues en caso contrario basta
+considerar el refinamiento $P\cup\{c\}$.
+
+Sea $c=t_j$ y definamos las particiones
+
+\[
+P'=\{t_0,\ldots,t_j\}
+\]
+
+y
+
+\[
+P''=\{t_j,\ldots,t_n\}
+\]
+
+de los intervalos $[a,c]$ y $[c,b]$,
+respectivamente.
+
+Por la definición de las sumas inferiores
+y superiores,
+
+\[
+L(f,P)=L(f,P')+L(f,P'')
+\]
+
+y
+
+\[
+U(f,P)=U(f,P')+U(f,P'').
+\]
+
+En consecuencia,
+
+\[
+\begin{aligned}
+U(f,P)-L(f,P)
+&=
+\bigl(U(f,P')-L(f,P')\bigr)\\
+&\quad+
+\bigl(U(f,P'')-L(f,P'')\bigr)\\
+&<\varepsilon.
+\end{aligned}
+\]
+
+Como ambos sumandos son no negativos,
+
+\[
+U(f,P')-L(f,P')<\varepsilon
+\]
+
+y
+
+\[
+U(f,P'')-L(f,P'')<\varepsilon.
+\]
+
+Por tanto, las restricciones de $f$ a $[a,c]$
+y $[c,b]$ son integrables.
+
+Además,
+
+\[
+L(f,P')
+\leq\int_a^c f
+\leq U(f,P')
+\]
+
+y
+
+\[
+L(f,P'')
+\leq\int_c^b f
+\leq U(f,P'').
+\]
+
+Sumando ambas desigualdades, obtenemos
+
+\[
+L(f,P)
+\leq
+\int_a^c f+\int_c^b f
+\leq U(f,P).
+\]
+
+Por otra parte,
+
+\[
+L(f,P)\leq\int_a^b f\leq U(f,P).
+\]
+
+En consecuencia,
+
+\[
+\left|
+\int_a^b f-
+\left(
+\int_a^c f+\int_c^b f
+\right)
+\right|
+\leq U(f,P)-L(f,P)
+<\varepsilon.
+\]
+
+Como $\varepsilon>0$ es arbitrario, concluimos que
+
+\[
+\int_a^b f=\int_a^c f+\int_c^b f.
+\]
+
+Recíprocamente, supongamos que $f$ es integrable
+en $[a,c]$ y en $[c,b]$.
+
+Dado $\varepsilon>0$, existen particiones
+$P'$ de $[a,c]$ y $P''$ de $[c,b]$ tales que
+
+\[
+U(f,P')-L(f,P')<\frac{\varepsilon}{2}
+\]
+
+y
+
+\[
+U(f,P'')-L(f,P'')<\frac{\varepsilon}{2}.
+\]
+
+Sea
+
+\[
+P=P'\cup P''.
+\]
+
+Entonces $P$ es una partición de $[a,b]$ y
+
+\[
+\begin{aligned}
+U(f,P)-L(f,P)
+&=
+U(f,P')-L(f,P')\\
+&\quad+
+U(f,P'')-L(f,P'')\\
+&<
+\frac{\varepsilon}{2}
++\frac{\varepsilon}{2}\\
+&=\varepsilon.
+\end{aligned}
+\]
+
+Por el criterio de integrabilidad, $f$ es
+integrable en $[a,b]$.
+\end{proof}
+
+\begin{definicion}
+Extendemos la notación de la integral mediante
+las convenciones
+
+\[
+\int_a^a f=0
+\]
+
+y, si $a>b$,
+
+\[
+\int_a^b f=-\int_b^a f,
+\]
+
+siempre que la integral del lado derecho exista.
+\end{definicion}
+
+\begin{observacion}
+Con estas convenciones, la identidad
+
+\[
+\int_a^b f
+=
+\int_a^c f+\int_c^b f
+\]
+
+es válida independientemente del orden de
+$a$, $b$ y $c$, siempre que $f$ sea integrable
+en el intervalo que contiene a los tres puntos.
+\end{observacion}
+
+\subsection{Linealidad de la integral}
+
+\begin{teorema}
+Sean $f,g:[a,b]\to\R$ funciones integrables.
+Entonces $f+g$ es integrable y
+
+\[
+\int_a^b(f+g)
+=
+\int_a^b f+\int_a^b g.
+\]
+\end{teorema}
+
+\begin{proof}
+Sea
+
+\[
+P=\{t_0,t_1,\ldots,t_n\}
+\]
+
+una partición de $[a,b]$.
+
+Para cada $i=1,\ldots,n$, consideremos el
+subintervalo
+
+\[
+I_i=[t_{i-1},t_i].
+\]
+
+Definimos
+
+\[
+\begin{aligned}
+m_i&=\inf_{x\in I_i}(f(x)+g(x)),\\
+m_i'&=\inf_{x\in I_i}f(x),\\
+m_i''&=\inf_{x\in I_i}g(x),
+\end{aligned}
+\]
+
+y análogamente,
+
+\[
+\begin{aligned}
+M_i&=\sup_{x\in I_i}(f(x)+g(x)),\\
+M_i'&=\sup_{x\in I_i}f(x),\\
+M_i''&=\sup_{x\in I_i}g(x).
+\end{aligned}
+\]
+
+Por las propiedades del supremo y del ínfimo,
+
+\[
+m_i'+m_i''\leq m_i
+\]
+
+y
+
+\[
+M_i\leq M_i'+M_i''.
+\]
+
+Multiplicando por la longitud del subintervalo
+correspondiente y sumando, obtenemos
+
+\[
+L(f,P)+L(g,P)\leq L(f+g,P)
+\]
+
+y
+
+\[
+U(f+g,P)\leq U(f,P)+U(g,P).
+\]
+
+En particular,
+
+\[
+\begin{aligned}
+L(f,P)+L(g,P)
+&\leq L(f+g,P)\\
+&\leq U(f+g,P)\\
+&\leq U(f,P)+U(g,P).
+\end{aligned}
+\]
+
+Dado $\varepsilon>0$, como $f$ y $g$ son
+integrables, existen particiones $P'$ y $P''$
+tales que
+
+\[
+U(f,P')-L(f,P')<\frac{\varepsilon}{2}
+\]
+
+y
+
+\[
+U(g,P'')-L(g,P'')<\frac{\varepsilon}{2}.
+\]
+
+Consideremos el refinamiento común
+
+\[
+P=P'\cup P''.
+\]
+
+Por monotonía respecto a refinamientos,
+
+\[
+U(f,P)-L(f,P)<\frac{\varepsilon}{2}
+\]
+
+y
+
+\[
+U(g,P)-L(g,P)<\frac{\varepsilon}{2}.
+\]
+
+Por consiguiente,
+
+\[
+\begin{aligned}
+U(f+g,P)-L(f+g,P)
+&\leq
+U(f,P)+U(g,P)\\
+&\quad-L(f,P)-L(g,P)\\
+&=
+\bigl(U(f,P)-L(f,P)\bigr)\\
+&\quad+
+\bigl(U(g,P)-L(g,P)\bigr)\\
+&<\varepsilon.
+\end{aligned}
+\]
+
+Esto demuestra que $f+g$ es integrable.
+
+Para establecer la igualdad de las integrales,
+observemos que
+
+\[
+L(f,P)+L(g,P)
+\leq
+\int_a^b(f+g)
+\leq
+U(f,P)+U(g,P).
+\]
+
+Asimismo,
+
+\[
+L(f,P)+L(g,P)
+\leq
+\int_a^b f+\int_a^b g
+\leq
+U(f,P)+U(g,P).
+\]
+
+Ambas cantidades pertenecen a un intervalo
+cuya longitud es menor que $\varepsilon$.
+
+Por lo tanto,
+
+\[
+\left|
+\int_a^b(f+g)
+-
+\left(
+\int_a^b f+\int_a^b g
+\right)
+\right|
+<\varepsilon.
+\]
+
+Como $\varepsilon>0$ es arbitrario, concluimos que
+
+\[
+\int_a^b(f+g)
+=
+\int_a^b f+\int_a^b g.
+\]
+\end{proof}
+
+
+\begin{teorema}
+Sea $f:[a,b]\to\R$ una función integrable
+y sea $\lambda\in\R$.
+
+Entonces $\lambda f$ es integrable y
+
+\[
+\int_a^b\lambda f
+=
+\lambda\int_a^b f.
+\]
+\end{teorema}
+
+\begin{proof}
+Distinguimos tres casos.
+
+\medskip
+
+\noindent
+\textbf{Caso 1.} Supongamos que $\lambda>0$.
+
+Para cualquier partición $P$ de $[a,b]$,
+
+\[
+L(\lambda f,P)=\lambda L(f,P)
+\]
+
+y
+
+\[
+U(\lambda f,P)=\lambda U(f,P).
+\]
+
+En consecuencia,
+
+\[
+U(\lambda f,P)-L(\lambda f,P)
+=
+\lambda\bigl(U(f,P)-L(f,P)\bigr).
+\]
+
+Dado $\varepsilon>0$, por la integrabilidad
+de $f$ existe una partición $P$ tal que
+
+\[
+U(f,P)-L(f,P)
+<
+\frac{\varepsilon}{\lambda}.
+\]
+
+Por tanto,
+
+\[
+U(\lambda f,P)-L(\lambda f,P)
+<\varepsilon.
+\]
+
+Así, $\lambda f$ es integrable y
+
+\[
+\begin{aligned}
+\int_a^b\lambda f
+&=\sup_P L(\lambda f,P)\\
+&=\sup_P\lambda L(f,P)\\
+&=\lambda\sup_P L(f,P)\\
+&=\lambda\int_a^b f.
+\end{aligned}
+\]
+
+\medskip
+
+\noindent
+\textbf{Caso 2.} Supongamos que $\lambda<0$.
+
+En este caso, la multiplicación por $\lambda$
+invierte el orden de los números reales.
+
+Por consiguiente,
+
+\[
+L(\lambda f,P)=\lambda U(f,P)
+\]
+
+y
+
+\[
+U(\lambda f,P)=\lambda L(f,P).
+\]
+
+De donde
+
+\[
+\begin{aligned}
+U(\lambda f,P)-L(\lambda f,P)
+&=\lambda L(f,P)-\lambda U(f,P)\\
+&=|\lambda|
+\bigl(U(f,P)-L(f,P)\bigr).
+\end{aligned}
+\]
+
+Nuevamente, por el criterio de integrabilidad,
+$\lambda f$ es integrable.
+
+Además,
+
+\[
+\begin{aligned}
+\int_a^b\lambda f
+&=\sup_P L(\lambda f,P)\\
+&=\sup_P\lambda U(f,P)\\
+&=\lambda\inf_P U(f,P)\\
+&=\lambda\int_a^b f.
+\end{aligned}
+\]
+
+\medskip
+
+\noindent
+\textbf{Caso 3.} Si $\lambda=0$, entonces
+$\lambda f$ es la función nula y
+
+\[
+\int_a^b\lambda f
+=0
+=\lambda\int_a^b f.
+\]
+
+Esto concluye la demostración.
+\end{proof}
+
+\begin{corolario}
+Sean $f,g:[a,b]\to\R$ funciones integrables
+y sean $\alpha,\beta\in\R$.
+
+Entonces $\alpha f+\beta g$ es integrable y
+
+\[
+\int_a^b(\alpha f+\beta g)
+=
+\alpha\int_a^b f
++
+\beta\int_a^b g.
+\]
+\end{corolario}
+
+\begin{proof}
+Es consecuencia inmediata de los dos teoremas
+anteriores.
+\end{proof}
+
+\begin{observacion}
+El conjunto de funciones integrables
+
+\[
+\mathcal{R}([a,b])
+=
+\left\{
+f:[a,b]\to\R:
+f\text{ es integrable}
+\right\}
+\]
+
+constituye un espacio vectorial real con las
+operaciones usuales de suma de funciones y
+multiplicación por escalares.
+
+En consecuencia, la asignación
+
+\[
+\begin{aligned}
+\mathcal{I}_{[a,b]}:
+\mathcal{R}([a,b])&\longrightarrow\R,\\
+f&\longmapsto\int_a^b f
+\end{aligned}
+\]
+
+define una transformación lineal.
+\end{observacion}
+\subsection{Desigualdades fundamentales}
+
+\begin{teorema}
+Sea $f:[a,b]\to\R$ una función integrable.
+Supongamos que existen $m,M\in\R$ tales que
+
+\[
+m\leq f(x)\leq M
+\]
+
+para todo $x\in[a,b]$.
+
+Entonces
+
+\[
+m(b-a)
+\leq
+\int_a^b f(x)\dd x
+\leq
+M(b-a).
+\]
+\end{teorema}
+
+\begin{proof}
+Sea $P=\{t_0,\ldots,t_n\}$ una partición
+arbitraria de $[a,b]$.
+
+Por hipótesis, para cada $i=1,\ldots,n$,
+
+\[
+m\leq m_i\leq M_i\leq M,
+\]
+
+donde
+
+\[
+m_i=\inf_{x\in[t_{i-1},t_i]}f(x)
+\]
+
+y
+
+\[
+M_i=\sup_{x\in[t_{i-1},t_i]}f(x).
+\]
+
+En consecuencia,
+
+\[
+\begin{aligned}
+m(b-a)
+&=\sum_{i=1}^n m(t_i-t_{i-1})\\
+&\leq
+\sum_{i=1}^n m_i(t_i-t_{i-1})\\
+&=L(f,P).
+\end{aligned}
+\]
+
+Análogamente,
+
+\[
+\begin{aligned}
+U(f,P)
+&=\sum_{i=1}^n M_i(t_i-t_{i-1})\\
+&\leq
+\sum_{i=1}^n M(t_i-t_{i-1})\\
+&=M(b-a).
+\end{aligned}
+\]
+
+Como
+
+\[
+L(f,P)\leq\int_a^b f\leq U(f,P),
+\]
+
+obtenemos
+
+\[
+m(b-a)
+\leq L(f,P)
+\leq\int_a^b f
+\leq U(f,P)
+\leq M(b-a).
+\]
+
+De donde se sigue la desigualdad deseada.
+\end{proof}
+\section{La función integral}
+
+Sea $f:[a,b]\to\R$ una función integrable.
+
+Por la aditividad de la integral respecto al
+intervalo, podemos definir una nueva función
+
+\[
+\begin{aligned}
+F:[a,b]&\longrightarrow\R,\\
+x&\longmapsto\int_a^x f(t)\dd t.
+\end{aligned}
+\]
+
+Es importante observar que, aunque $f$ no sea
+necesariamente continua, la función $F$ posee
+propiedades de regularidad que no necesariamente
+posee la función original.
+
+\begin{teorema}
+Sea $f:[a,b]\to\R$ una función integrable
+y sea $F:[a,b]\to\R$ la función definida por
+
+\[
+F(x)=\int_a^x f(t)\dd t.
+\]
+
+Entonces $F$ es continua en $[a,b]$.
+\end{teorema}
+
+\begin{proof}
+Sea $c\in[a,b]$.
+
+Como $f$ es integrable, es una función acotada.
+Por lo tanto, existe $M>0$ tal que
+
+\[
+|f(x)|\leq M
+\]
+
+para todo $x\in[a,b]$.
+
+Equivalentemente,
+
+\[
+-M\leq f(x)\leq M.
+\]
+
+Consideremos $h\in\R$ tal que $c+h\in[a,b]$.
+
+Por la aditividad de la integral,
+
+\[
+\begin{aligned}
+F(c+h)-F(c)
+&=
+\int_a^{c+h}f(t)\dd t
+-
+\int_a^c f(t)\dd t\\
+&=
+\int_c^{c+h}f(t)\dd t.
+\end{aligned}
+\]
+
+Supongamos inicialmente que $h>0$.
+
+Por las desigualdades de la
+integral,
+
+\[
+-Mh
+\leq
+\int_c^{c+h}f(t)\dd t
+\leq Mh.
+\]
+
+En consecuencia,
+
+\[
+-Mh
+\leq F(c+h)-F(c)
+\leq Mh.
+\]
+
+De donde
+
+\[
+|F(c+h)-F(c)|\leq Mh.
+\]
+
+Supongamos ahora que $h<0$.
+
+En este caso,
+
+\[
+F(c+h)-F(c)
+=
+-\int_{c+h}^{c}f(t)\dd t.
+\]
+
+Como el intervalo $[c+h,c]$ tiene longitud
+$-h$, obtenemos
+
+\[
+Mh
+\leq
+\int_{c+h}^{c}f(t)\dd t
+\leq -Mh.
+\]
+
+Multiplicando por $-1$,
+
+\[
+Mh
+\leq
+F(c+h)-F(c)
+\leq -Mh.
+\]
+
+Por tanto,
+
+\[
+|F(c+h)-F(c)|
+\leq -Mh.
+\]
+
+Combinando ambos casos, concluimos que
+
+\[
+\boxed{
+|F(c+h)-F(c)|\leq M|h|.
+}
+\]
+
+Esta desigualdad también se satisface
+trivialmente cuando $h=0$.
+
+Dado $\varepsilon>0$, elegimos
+
+\[
+\delta=\frac{\varepsilon}{M}.
+\]
+
+Entonces, siempre que $|h|<\delta$ y
+$c+h\in[a,b]$,
+
+\[
+|F(c+h)-F(c)|
+\leq M|h|
+<M\delta
+=\varepsilon.
+\]
+
+Por consiguiente,
+
+\[
+\lim_{h\to 0}F(c+h)=F(c),
+\]
+
+entendiendo el límite respecto al dominio
+$[a,b]$.
+
+Como $c\in[a,b]$ es arbitrario, concluimos que
+$F$ es continua en $[a,b]$.
+\end{proof}
+
+\begin{observacion}
+La demostración anterior proporciona un resultado
+más fuerte que la continuidad de $F$.
+
+En efecto, para cualesquiera $x,y\in[a,b]$,
+
+\[
+|F(x)-F(y)|\leq M|x-y|.
+\]
+
+Por lo tanto, $F$ es una función Lipschitz
+continua y, en particular, uniformemente continua.
+\end{observacion}

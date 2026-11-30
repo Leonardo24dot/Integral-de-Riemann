@@ -1,0 +1,143 @@
+\section{Conclusiones}
+
+
+La construcción de la integral de Riemann puede entenderse,
+en principio, como el resultado de un proceso de aproximación
+del área bajo una curva definida sobre un intervalo cerrado
+de los números reales. Es decir, la motivación inicial de
+esta construcción surge de la necesidad de determinar una
+magnitud geométrica asociada a una curva. Sin embargo, si
+reflexionamos sobre la naturaleza de esta magnitud, podemos
+considerar el área misma como una función que asigna a cada
+sub-intervalo un determinado valor. En este sentido, las
+sumas que intervienen en la construcción de la integral
+constituyen aproximaciones de dicha magnitud.
+
+Las sumas inferiores y superiores representan las primeras
+aproximaciones intuitivas que tenemos del área bajo una curva,
+mediante los rectángulos determinados por una partición del
+intervalo. Podemos considerar este procedimiento como una
+\textit{construcción primitiva}, en el sentido de que proporciona
+una intuición geométrica a partir de la cual se desarrolla
+posteriormente una construcción matemática formal.
+
+Este proceso de formalización permite establecer las
+condiciones bajo las cuales una función admite una integral
+de Riemann. No obstante, como sucede frecuentemente en las
+matemáticas, la construcción trasciende su motivación inicial
+y adquiere un mayor grado de generalidad. Así, la integral
+de Riemann deja de estar restringida al problema geométrico
+del cálculo de áreas bajo curvas continuas y pasa a
+considerarse para funciones acotadas sobre intervalos
+cerrados, estableciendo condiciones precisas que permiten
+determinar su integrabilidad.
+
+De esta manera, lo que inicialmente surge como una
+construcción de naturaleza geométrica se transforma en un
+objeto analítico cuya existencia y propiedades pueden
+estudiarse independientemente de aquella motivación
+primitiva.
+
+Posteriormente, como resultado de este proceso de abstracción,
+se establece una relación fundamental entre dos construcciones
+que, en principio, responden a problemas matemáticos distintos:
+la integración y la diferenciación. Bajo ciertas condiciones,
+ambas operaciones pueden entenderse como inversas una de
+la otra, tal como se manifiesta en los teoremas fundamentales
+del cálculo.
+
+Es precisamente en este proceso donde podemos situar el
+contenido principal de los capítulos 13 y 14 del
+\textit{Calculus} de Michael Spivak: la construcción primitiva
+de la integral, su formalización, la generalización del
+concepto, el estudio de sus propiedades y ejemplos, y,
+finalmente, el establecimiento de su relación con la
+diferenciación mediante los teoremas fundamentales del cálculo.
+
+Sin embargo, también hemos observado que aquellas
+construcciones que en principio consideramos primitivas
+pueden constituir la base para desarrollar objetos
+matemáticos de una naturaleza más general. En particular,
+podemos preguntarnos hasta qué punto la construcción de
+la integral depende necesariamente de la noción de punto,
+y si es posible formular una teoría de integración en la
+que dicha noción deje de ocupar un lugar fundamental.
+
+Con esta motivación, hemos estudiado una interpretación
+categórica de la integral de Riemann, considerando las
+particiones de un intervalo como los objetos de una
+categoría filtrante y las sumas inferiores y superiores
+como funtores. Desde esta perspectiva, la integrabilidad
+de una función $f$ se caracteriza mediante la condición
+de que el morfismo canónico
+\[
+    \eta_f:
+    \operatorname{colim} L_f
+    \longrightarrow
+    \lim U_f
+\]
+sea un isomorfismo. En cuyo caso, la integral de Riemann
+se recupera como el objeto universal común
+\[
+    \int_a^b f(x)\,dx
+    =
+    \operatorname{colim} L_f
+    =
+    \lim U_f.
+\]
+
+Si bien esta construcción no prescinde todavía de la noción
+de punto, constituye una primera aproximación a lo que
+podría entenderse como una formulación más general de la
+integración en el lenguaje de la teoría de categorías.
+En particular, permite reconocer que ciertas propiedades
+esenciales de la integral pueden expresarse mediante
+relaciones entre objetos y propiedades universales.
+
+El propósito de esta interpretación no consiste únicamente
+en reformular una construcción clásica mediante un lenguaje
+más abstracto, sino también en aproximarnos al entendimiento
+del concepto de integral desde una perspectiva distinta.
+La abstracción adquiere aquí un sentido que trasciende la
+mera generalización formal: nos permite reconocer estructuras
+que, desde la perspectiva original, podrían permanecer
+implícitas.
+
+En este sentido, resulta enriquecedor disponer de distintas
+formas de aproximarnos a los objetos matemáticos que
+estudiamos, en lugar de restringir nuestro entendimiento
+a una única perspectiva. Un mismo objeto puede manifestar
+diferentes aspectos de su estructura dependiendo del
+lenguaje mediante el cual nos aproximemos a él.
+
+Esta reflexión encuentra una expresión particularmente
+interesante en el lema de Yoneda. Desde el punto de vista
+categórico, un objeto puede caracterizarse, salvo
+isomorfismo, mediante las relaciones que establece con los
+demás objetos de la categoría. Dichas relaciones se
+encuentran codificadas en los funtores representables
+\[
+    \operatorname{Hom}_{\mathcal{C}}(-,c)
+    \qquad\text{y}\qquad
+    \operatorname{Hom}_{\mathcal{C}}(c,-).
+\]
+
+Así, podemos interpretar que el entendimiento de un objeto
+matemático no se agota necesariamente en una descripción
+aislada del mismo, sino que también puede alcanzarse mediante
+el estudio de las relaciones que establece con otros objetos.
+
+Desde esta perspectiva, las distintas formas de aproximarnos
+a un concepto matemático no deben entenderse como
+descripciones excluyentes, sino como perspectivas que
+enriquecen nuestra comprensión de su naturaleza.
+
+Por lo tanto, estudiar la integral de Riemann desde sus
+fundamentos geométricos, analíticos y categóricos no solo
+nos permite comprender las propiedades de una construcción
+particular, sino que también nos invita a reflexionar sobre
+la manera en que construimos, abstraemos y comprendemos
+los objetos matemáticos. Quizá sea precisamente en la
+posibilidad de transitar entre estas distintas perspectivas
+donde radique una parte fundamental del entendimiento
+matemático.

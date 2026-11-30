@@ -1,0 +1,907 @@
+\section{Integración y diferenciación}
+\label{sec:fundamental}
+
+\subsection{Teoremas fundamentales del cálculo}
+
+
+En la sección anterior hemos demostrado que, dada una
+función integrable $f:[a,b]\to\R$, la función
+
+\[
+F:[a,b]\longrightarrow\R,
+\qquad
+F(x)=\int_a^x f(t)\,dt,
+\]
+
+es continua en $[a,b]$. Es natural preguntarse bajo
+qué condiciones sobre $f$ podemos garantizar que
+$F$ sea diferenciable.
+
+El siguiente teorema establece una relación fundamental
+entre las operaciones de integración y diferenciación.
+
+\begin{teorema}[Primer teorema fundamental del cálculo]
+    \label{thm:primer-teorema-fundamental}
+    Sea $f:[a,b]\to\R$ una función integrable y
+    consideremos la función $F:[a,b]\to\R$ definida por
+
+    \[
+    F(x)=\int_a^x f(t)\,dt.
+    \]
+
+    Si $f$ es continua en $c\in[a,b]$, entonces $F$
+    es diferenciable en $c$ y
+
+    \[
+    F'(c)=f(c).
+    \]
+
+    En los casos $c=a$ y $c=b$, la derivada se entiende
+    como la derivada lateral derecha e izquierda,
+    respectivamente.
+\end{teorema}
+
+\begin{proof}
+    Supongamos inicialmente que $c\in(a,b)$.
+
+    Por definición de la derivada, queremos demostrar
+    que
+
+    \[
+    \lim_{h\to 0}
+    \frac{F(c+h)-F(c)}{h}=f(c).
+    \]
+
+    Por la aditividad de la integral respecto al
+    intervalo de integración, tenemos que
+
+    \[
+    \begin{aligned}
+        F(c+h)-F(c)
+        &=
+        \int_a^{c+h}f(t)\,dt
+        -
+        \int_a^c f(t)\,dt\\
+        &=
+        \int_c^{c+h}f(t)\,dt.
+    \end{aligned}
+    \]
+
+    Por consiguiente,
+
+    \[
+    \frac{F(c+h)-F(c)}{h}
+    =
+    \frac{1}{h}\int_c^{c+h}f(t)\,dt.
+    \]
+
+    Distinguimos dos casos.
+
+    \medskip
+
+    \noindent
+    \textbf{Caso 1.} Supongamos que $h>0$.
+
+    Definimos
+
+    \[
+    m_h=
+    \inf\left\{
+        f(t):t\in[c,c+h]
+    \right\}
+    \]
+
+    y
+
+    \[
+    M_h=
+    \sup\left\{
+        f(t):t\in[c,c+h]
+    \right\}.
+    \]
+
+    Como $f$ es integrable, es acotada, por lo que
+    ambas cantidades están bien definidas.
+
+    Además, para todo $t\in[c,c+h]$,
+
+    \[
+    m_h\leq f(t)\leq M_h.
+    \]
+
+    Por las desigualdades fundamentales de la integral,
+
+    \[
+    m_hh
+    \leq
+    \int_c^{c+h}f(t)\,dt
+    \leq
+    M_hh.
+    \]
+
+    En consecuencia,
+
+    \[
+    m_hh
+    \leq F(c+h)-F(c)
+    \leq M_hh.
+    \]
+
+    Como $h>0$, podemos dividir entre $h$ sin
+    modificar el sentido de las desigualdades.
+    Obtenemos así
+
+    \[
+    m_h
+    \leq
+    \frac{F(c+h)-F(c)}{h}
+    \leq M_h.
+    \]
+
+    \medskip
+
+    \noindent
+    \textbf{Caso 2.} Supongamos que $h<0$.
+
+    En este caso, definimos
+
+    \[
+    m_h=
+    \inf\left\{
+        f(t):t\in[c+h,c]
+    \right\}
+    \]
+
+    y
+
+    \[
+    M_h=
+    \sup\left\{
+        f(t):t\in[c+h,c]
+    \right\}.
+    \]
+
+    Como la longitud del intervalo $[c+h,c]$ es
+    $-h>0$, obtenemos
+
+    \[
+    m_h(-h)
+    \leq
+    \int_{c+h}^c f(t)\,dt
+    \leq
+    M_h(-h).
+    \]
+
+    Por otra parte,
+
+    \[
+    F(c+h)-F(c)
+    =
+    \int_c^{c+h}f(t)\,dt
+    =
+    -\int_{c+h}^c f(t)\,dt.
+    \]
+
+    Multiplicando las desigualdades anteriores por
+    $-1$, obtenemos
+
+    \[
+    M_hh
+    \leq
+    F(c+h)-F(c)
+    \leq
+    m_hh.
+    \]
+
+    Como $h<0$, al dividir entre $h$ se invierte
+    nuevamente el sentido de las desigualdades.
+    Por tanto,
+
+    \[
+    m_h
+    \leq
+    \frac{F(c+h)-F(c)}{h}
+    \leq
+    M_h.
+    \]
+
+    En consecuencia, independientemente del signo
+    de $h$, hemos demostrado que
+
+    \begin{equation}
+        \label{eq:desigualdad-tfc}
+        m_h
+        \leq
+        \frac{F(c+h)-F(c)}{h}
+        \leq M_h.
+    \end{equation}
+
+    Hasta este punto únicamente hemos utilizado
+    la integrabilidad de $f$. Utilizaremos ahora
+    la hipótesis de continuidad en $c$.
+
+    Sea $\varepsilon>0$. Como $f$ es continua en $c$,
+    existe $\delta>0$ tal que
+
+    \[
+    |t-c|<\delta
+    \implies
+    |f(t)-f(c)|<\varepsilon.
+    \]
+
+    Equivalentemente,
+
+    \[
+    f(c)-\varepsilon
+    <
+    f(t)
+    <
+    f(c)+\varepsilon.
+    \]
+
+    Por consiguiente, si $0<|h|<\delta$, entonces
+
+    \[
+    f(c)-\varepsilon
+    \leq m_h
+    \leq M_h
+    \leq f(c)+\varepsilon.
+    \]
+
+    De donde se deduce que
+
+    \[
+    \lim_{h\to 0}m_h
+    =
+    \lim_{h\to 0}M_h
+    =
+    f(c).
+    \]
+
+    Aplicando el teorema del encaje a
+    \eqref{eq:desigualdad-tfc}, concluimos que
+
+    \[
+    \lim_{h\to 0}
+    \frac{F(c+h)-F(c)}{h}
+    =
+    f(c).
+    \]
+
+    Por lo tanto, $F$ es diferenciable en $c$ y
+
+    \[
+    \boxed{F'(c)=f(c).}
+    \]
+
+    Los casos $c=a$ y $c=b$ se obtienen mediante
+    el mismo razonamiento, considerando únicamente
+    los incrementos positivos o negativos,
+    respectivamente.
+\end{proof}
+\subsection{Variación de los límites de integración}
+
+El teorema anterior describe el comportamiento de
+la función integral cuando el extremo superior del
+intervalo de integración es variable.
+
+Consideremos ahora la situación en la que el extremo
+inferior es el que varía.
+
+\begin{proposicion}
+    Sea $f:[a,b]\to\R$ una función integrable y
+    consideremos la función $G:[a,b]\to\R$ dada por
+
+    \[
+    G(x)=\int_x^b f(t)\,dt.
+    \]
+
+    Si $f$ es continua en $c\in(a,b)$, entonces
+    $G$ es diferenciable en $c$ y
+
+    \[
+    G'(c)=-f(c).
+    \]
+\end{proposicion}
+
+\begin{proof}
+    Por la aditividad de la integral,
+
+    \[
+    \int_a^b f(t)\,dt
+    =
+    \int_a^x f(t)\,dt
+    +
+    \int_x^b f(t)\,dt.
+    \]
+
+    En consecuencia,
+
+    \[
+    G(x)
+    =
+    \int_a^b f(t)\,dt
+    -
+    \int_a^x f(t)\,dt.
+    \]
+
+    Si denotamos por
+
+    \[
+    K=\int_a^b f(t)\,dt
+    \]
+
+    y definimos
+
+    \[
+    F(x)=\int_a^x f(t)\,dt,
+    \]
+
+    entonces
+
+    \[
+    G(x)=K-F(x).
+    \]
+
+    Como $K$ es constante y, por el primer teorema
+    fundamental del cálculo, $F'(c)=f(c)$,
+    concluimos que
+
+    \[
+    G'(c)=-F'(c)=-f(c).
+    \]
+\end{proof}
+
+\begin{observacion}
+    Supongamos que $f$ es integrable en un intervalo
+    $I$ y que $a\in I$ es un punto fijo.
+
+    La función
+
+    \[
+    F(x)=\int_a^x f(t)\,dt
+    \]
+
+    puede definirse incluso cuando $x<a$, utilizando
+    la convención
+
+    \[
+    \int_a^x f(t)\,dt
+    =
+    -\int_x^a f(t)\,dt.
+    \]
+
+    Si $c<a$ y $f$ es continua en $c$, entonces
+
+    \[
+    \begin{aligned}
+        F'(c)
+        &=
+        -\left.
+        \frac{d}{dx}
+        \left(
+            \int_x^a f(t)\,dt
+        \right)
+        \right|_{x=c}\\
+        &=-(-f(c))\\
+        &=f(c).
+    \end{aligned}
+    \]
+
+    Por lo tanto, la identidad
+
+    \[
+    \frac{d}{dx}\int_a^x f(t)\,dt=f(x)
+    \]
+
+    es válida en todo punto de continuidad de $f$
+    en el interior de su dominio.
+\end{observacion}
+
+\subsection{Existencia de primitivas}
+
+Una consecuencia importante del primer teorema
+fundamental del cálculo es que la continuidad de
+una función garantiza la existencia de una función
+cuya derivada coincide con ella.
+
+\begin{definicion}[Primitiva]
+    Sea $f:I\to\R$ una función definida sobre un
+    intervalo $I$.
+
+    Una función diferenciable $G:I\to\R$ se denomina
+    una \textit{primitiva} o \textit{antiderivada}
+    de $f$ si
+
+    \[
+    G'(x)=f(x)
+    \]
+
+    para todo $x\in I$, entendiendo las derivadas
+    en los extremos, cuando corresponda, en sentido
+    lateral.
+\end{definicion}
+
+\begin{corolario}[Existencia de primitivas]
+    Sea $f:[a,b]\to\R$ una función continua.
+    Entonces existe una función diferenciable
+    $F:[a,b]\to\R$ tal que
+
+    \[
+    F'=f.
+    \]
+\end{corolario}
+
+\begin{proof}
+    Como $f$ es continua en el intervalo compacto
+    $[a,b]$, sabemos que $f$ es integrable.
+
+    Definimos
+
+    \[
+    F(x)=\int_a^x f(t)\,dt.
+    \]
+
+    Por el primer teorema fundamental del cálculo,
+    $F$ es diferenciable en todo punto de $[a,b]$,
+    considerando derivadas laterales en los extremos,
+    y satisface
+
+    \[
+    F'(x)=f(x).
+    \]
+
+    Por lo tanto, $F$ es una primitiva de $f$.
+\end{proof}
+
+\begin{observacion}
+    La existencia de primitivas no es una propiedad
+    inmediata de las funciones continuas.
+
+    Es precisamente el primer teorema fundamental
+    del cálculo el que proporciona una construcción
+    explícita de una primitiva a partir de la
+    integral de la función original.
+\end{observacion}
+
+\begin{corolario}
+    \label{cor:evaluacion-integral}
+    Sea $f:[a,b]\to\R$ una función continua y
+    supongamos que existe una función diferenciable
+    $g:[a,b]\to\R$ tal que
+
+    \[
+    g'=f.
+    \]
+
+    Entonces
+
+    \[
+    \boxed{
+        \int_a^b f(x)\,dx=g(b)-g(a).
+    }
+    \]
+\end{corolario}
+
+\begin{proof}
+    Consideremos la función
+
+    \[
+    F(x)=\int_a^x f(t)\,dt.
+    \]
+
+    Por el primer teorema fundamental del cálculo,
+
+    \[
+    F'=f.
+    \]
+
+    Como, por hipótesis, $g'=f$, obtenemos
+
+    \[
+    F'=g'.
+    \]
+
+    En consecuencia,
+
+    \[
+    (F-g)'=0.
+    \]
+
+    Por el teorema del valor medio, existe una
+    constante $C\in\R$ tal que
+
+    \[
+    F(x)-g(x)=C
+    \]
+
+    para todo $x\in[a,b]$. Equivalentemente,
+
+    \[
+    F(x)=g(x)+C.
+    \]
+
+    Evaluando en $x=a$, obtenemos
+
+    \[
+    0=F(a)=g(a)+C,
+    \]
+
+    de donde
+
+    \[
+    C=-g(a).
+    \]
+
+    Por lo tanto,
+
+    \[
+    F(x)=g(x)-g(a).
+    \]
+
+    En particular, evaluando en $x=b$,
+
+    \[
+    \int_a^b f(t)\,dt
+    =
+    F(b)
+    =
+    g(b)-g(a).
+    \]
+
+    Esto concluye la demostración.
+\end{proof}
+
+\begin{observacion}
+    Si $F$ y $G$ son primitivas de una misma función
+    $f$ sobre un intervalo, entonces existe una
+    constante $C\in\R$ tal que
+
+    \[
+    F=G+C.
+    \]
+
+    Por lo tanto, aunque las primitivas de una función
+    no sean únicas, la diferencia
+
+    \[
+    F(b)-F(a)
+    \]
+
+    es independiente de la primitiva elegida.
+\end{observacion}
+
+El corolario anterior permite calcular ciertas
+integrales sin recurrir directamente a la construcción
+de sumas inferiores y superiores.
+
+Para ello, basta encontrar una primitiva de la
+función que se desea integrar.
+
+\begin{ejemplo}
+    Consideremos la función $f:\R\to\R$ definida por
+
+    \[
+    f(x)=x^2.
+    \]
+
+    Sabemos que la función
+
+    \[
+    g(x)=\frac{x^3}{3}
+    \]
+
+    satisface
+
+    \[
+    g'(x)=x^2=f(x).
+    \]
+
+    Por consiguiente, para cualesquiera $a<b$,
+
+    \[
+    \begin{aligned}
+        \int_a^b x^2\,dx
+        &=
+        g(b)-g(a)\\
+        &=
+        \frac{b^3}{3}-\frac{a^3}{3}.
+    \end{aligned}
+    \]
+
+    En particular,
+
+    \[
+    \boxed{
+        \int_a^b x^2\,dx
+        =
+        \frac{b^3-a^3}{3}.
+    }
+    \]
+
+    Este resultado coincide con el obtenido
+    anteriormente mediante sumas inferiores y
+    superiores.
+\end{ejemplo}
+
+\begin{ejemplo}[Integración de potencias naturales]
+    Sea $n\in\N\cup\{0\}$ y consideremos la función
+
+    \[
+    f(x)=x^n.
+    \]
+
+    La función
+
+    \[
+    g(x)=\frac{x^{n+1}}{n+1}
+    \]
+
+    satisface
+
+    \[
+    g'(x)
+    =
+    \frac{n+1}{n+1}x^n
+    =
+    x^n.
+    \]
+
+    Por lo tanto,
+
+    \[
+    \boxed{
+        \int_a^b x^n\,dx
+        =
+        \frac{b^{n+1}-a^{n+1}}{n+1}.
+    }
+    \]
+\end{ejemplo}
+
+\begin{ejemplo}[Integración de potencias negativas]
+    Sea $n\in\N$, con $n\neq 1$, y consideremos
+    la función
+
+    \[
+    f(x)=x^{-n}=\frac{1}{x^n}.
+    \]
+
+    Esta función no está definida en $x=0$ y no
+    es acotada en intervalos que se aproximan a
+    dicho punto. Supongamos que $[a,b]$ está contenido en
+    $(0,\infty)$ o en $(-\infty,0)$. En cualquiera de estos casos, $f$ es continua en $[a,b]$. Consideremos la función
+
+    \[
+    g(x)=\frac{x^{1-n}}{1-n}.
+    \]
+
+    Derivando, obtenemos
+
+    \[
+    g'(x)
+    =
+    \frac{1-n}{1-n}x^{-n}
+    =
+    x^{-n}.
+    \]
+
+    En consecuencia,
+
+    \[
+    \boxed{
+        \int_a^b x^{-n}\,dx
+        =
+        \frac{b^{1-n}-a^{1-n}}{1-n}.
+    }
+    \]
+
+    La condición $n\neq 1$ es indispensable,
+    pues para $n=1$ la expresión anterior
+    carece de sentido.
+\end{ejemplo}
+
+\begin{observacion}
+    Los ejemplos anteriores proporcionan la fórmula
+
+    \[
+    \int_a^b x^k\,dx
+    =
+    \frac{b^{k+1}-a^{k+1}}{k+1},
+    \]
+
+    para $k\in\Z\setminus\{-1\}$, siempre que
+    la función $x\mapsto x^k$ esté definida y sea
+    continua en $[a,b]$.
+
+    El caso excepcional
+
+    \[
+    \int_a^b\frac{1}{x}\,dx
+    \]
+
+    requiere un análisis diferente.
+\end{observacion}
+\subsection{Comparación entre los teoremas fundamentales}
+
+\begin{table}[htbp]
+    \centering
+    \small
+
+    \begin{tabular}{
+        p{3.1cm}
+        p{5.1cm}
+        p{5.1cm}
+    }
+
+        \toprule
+
+        \textbf{Resultado}
+        &
+        \textbf{Hipótesis}
+        &
+        \textbf{Conclusión}
+
+        \\
+
+        \midrule
+
+        Primer teorema fundamental
+        &
+        $f$ integrable y continua en $c$.
+        &
+        $F'(c)=f(c)$.
+
+        \\[0.3cm]
+
+        Corolario
+        &
+        $f$ continua en $[a,b]$.
+        &
+        La función integral es una primitiva de $f$.
+
+        \\[0.3cm]
+
+        Segundo teorema fundamental
+        &
+        $f$ integrable y existencia de una
+        primitiva $G$ con las hipótesis indicadas.
+        &
+        $\displaystyle\int_a^b f=G(b)-G(a)$.
+
+        \\
+
+        \bottomrule
+
+    \end{tabular}
+
+    \caption{Comparación de los teoremas fundamentales
+    del cálculo y su corolario.}
+
+    \label{tab:fundamental}
+
+\end{table}
+\subsection{Integrabilidad y existencia de primitivas}
+
+La identidad
+
+\[
+\int_a^b f(x)\,dx=g(b)-g(a),
+\qquad g'=f,
+\]
+
+podría sugerir que es posible definir la integral
+de una función como la diferencia de los valores
+de una de sus primitivas. Sin embargo, esta interpretación presenta dos
+dificultades fundamentales. En primer lugar, existen funciones integrables
+que no admiten primitivas. Por lo tanto, la
+existencia de la integral no implica necesariamente
+la existencia de una función cuya derivada sea
+la función integrada.
+
+En segundo lugar, aun cuando una función sea
+continua, la existencia de una primitiva no es
+evidente a priori. Dicha existencia es precisamente
+una consecuencia del primer teorema fundamental
+del cálculo.
+
+\begin{ejemplo}[Función integrable sin primitiva]
+    Consideremos la función $f:[0,2]\to\R$ dada por
+
+    \[
+    f(x)=
+    \begin{cases}
+        1, & x=1,\\
+        0, & x\neq 1.
+    \end{cases}
+    \]
+
+    Como hemos demostrado anteriormente, $f$ es
+    integrable y
+
+    \[
+    \int_0^2 f(x)\,dx=0.
+    \]
+
+    Sin embargo, afirmamos que no existe una
+    función diferenciable $g:[0,2]\to\R$ tal que
+
+    \[
+    g'=f.
+    \]
+
+    En efecto, supongamos que existe tal función.
+
+    Como
+
+    \[
+    g'(x)=0
+    \]
+
+    para todo $x\in(0,1)$, por el teorema del
+    valor medio existe una constante $C_1\in\R$
+    tal que
+
+    \[
+    g(x)=C_1,
+    \qquad x\in(0,1).
+    \]
+
+    Análogamente, como
+
+    \[
+    g'(x)=0
+    \]
+
+    para todo $x\in(1,2)$, existe una constante
+    $C_2\in\R$ tal que
+
+    \[
+    g(x)=C_2,
+    \qquad x\in(1,2).
+    \]
+
+    Puesto que $g$ es diferenciable en $x=1$,
+    también es continua en dicho punto.
+
+    En consecuencia,
+
+    \[
+    C_1
+    =
+    \lim_{x\to 1^-}g(x)
+    =
+    g(1)
+    =
+    \lim_{x\to 1^+}g(x)
+    =
+    C_2.
+    \]
+
+    Por lo tanto, $g$ es constante en todo
+    el intervalo $(0,2)$.
+
+    Esto implica que
+
+    \[
+    g'(1)=0.
+    \]
+
+    Sin embargo, por hipótesis,
+
+    \[
+    g'(1)=f(1)=1,
+    \]
+
+    lo cual constituye una contradicción.
+
+    Por consiguiente, $f$ es integrable, pero
+    no admite una primitiva.
+\end{ejemplo}
+
+
+% Sección complementaria.
+%
+% No identificar automáticamente la relación
+% entre integración y diferenciación con una
+% adjunción categórica.
+

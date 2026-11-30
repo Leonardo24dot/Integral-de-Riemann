@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper,oneside]{article}
+
+% ============================================================
+% 1. IDIOMA Y CODIFICACIÓN
+% ============================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+
+% ============================================================
+% 2. TIPOGRAFÍA
+% ============================================================
+
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ============================================================
+% 3. PAQUETES MATEMÁTICOS
+% ============================================================
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+
+% ============================================================
+% 4. DIAGRAMAS Y ELEMENTOS GRÁFICOS
+% ============================================================
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{pgfplots}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    calc,
+    babel
+}
+
+\pgfplotsset{compat=1.18}
+
+% ============================================================
+% 5. CONFIGURACIÓN DE PÁGINA
+% ============================================================
+
+\usepackage[
+    top=2.7cm,
+    bottom=2.7cm,
+    left=2.8cm,
+    right=2.8cm
+]{geometry}
+
+\usepackage{setspace}
+\setstretch{1.15}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.3em}
+
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{csquotes}
+\setlist[itemize]{topsep=4pt,itemsep=2pt}
+\setlist[enumerate]{topsep=4pt,itemsep=2pt}
+
+% ============================================================
+% 6. PALETA DE COLORES
+% ============================================================
+
+\usepackage{xcolor}
+
+\definecolor{AcademicBlue}{HTML}{193B56}
+\definecolor{AcademicGray}{HTML}{555B61}
+\definecolor{LightGray}{HTML}{F3F5F7}
+\definecolor{AcademicTeal}{HTML}{246B68}
+
+% ============================================================
+% 7. ENCABEZADOS Y TÍTULOS
+% ============================================================
+
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\titleformat{\section}
+    {\Large\bfseries\color{AcademicBlue}}
+    {\thesection.}
+    {0.7em}
+    {}
+
+\titleformat{\subsection}
+    {\large\bfseries\color{AcademicBlue}}
+    {\thesubsection.}
+    {0.7em}
+    {}
+
+\titleformat{\subsubsection}
+    {\normalsize\bfseries}
+    {\thesubsubsection.}
+    {0.7em}
+    {}
+
+\titlespacing*{\section}{0pt}{2.5ex}{1.5ex}
+\titlespacing*{\subsection}{0pt}{2ex}{1ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textsc{Análisis Matemático}}
+\fancyhead[R]{\small\textsc{Integral de Riemann}}
+\fancyfoot[C]{\small\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\headheight}{15pt}
+
+% ============================================================
+% 8. AMBIENTES MATEMÁTICOS
+% ============================================================
+
+% Estilo para resultados matemáticos.
+
+\newtheoremstyle{resultados}
+    {10pt}
+    {10pt}
+    {\itshape}
+    {}
+    {\bfseries\color{AcademicBlue}}
+    {.}
+    {0.5em}
+    {}
+
+\theoremstyle{resultados}
+
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{criterio}[teorema]{Criterio}
+\newtheorem{conjetura}[teorema]{Conjetura}
+
+% Estilo para definiciones y ejemplos.
+
+\newtheoremstyle{definiciones}
+    {10pt}
+    {10pt}
+    {\normalfont}
+    {}
+    {\bfseries\color{AcademicBlue}}
+    {.}
+    {0.5em}
+    {}
+
+\theoremstyle{definiciones}
+
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{contraejemplo}[teorema]{Contraejemplo}
+\newtheorem{problema}[teorema]{Problema}
+\newtheorem{ejercicio}[teorema]{Ejercicio}
+\newtheorem{pregunta}[teorema]{Pregunta}
+
+% Estilo para observaciones.
+
+\theoremstyle{remark}
+
+\newtheorem{observacion}[teorema]{Observación}
+\newtheorem{comentario}[teorema]{Comentario}
+\newtheorem{notacion}[teorema]{Notación}
+
+% Ambientes sin numeración.
+
+\newtheorem*{motivacion}{Motivación}
+\newtheorem*{interpretacion}{Interpretación}
+\newtheorem*{conclusion}{Conclusión}
+\newtheorem*{preguntacentral}{Pregunta central}
+
+% Demostraciones.
+
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+
+\newenvironment{solucion}
+    {\begin{proof}[Solución]}
+    {\end{proof}}
+
+% ============================================================
+% 9. SIMBOLOGÍA GENERAL
+% ============================================================
+
+% Conjuntos numéricos.
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\Rext}{\overline{\mathbb{R}}}
+\newcommand{\Rpos}{\mathbb{R}_{\geq 0}}
+
+% Delimitadores.
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\set}{\lbrace}{\rbrace}
+\DeclarePairedDelimiter{\paren}{(}{)}
+\DeclarePairedDelimiter{\bracket}{[}{]}
+\DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+
+% Ejemplos de uso:
+% \abs{x}
+% \abs*{\frac{x}{y}}
+% \norm{f}
+% \set{x\in\R:x>0}
+
+% Operadores generales.
+
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\codom}{codom}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Diferencial y derivadas.
+
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\der}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pder}[2]{\frac{\partial #1}{\partial #2}}
+
+% Función característica.
+
+\newcommand{\indic}{\mathbf{1}}
+
+% ============================================================
+% 10. SIMBOLOGÍA PARA LA INTEGRACIÓN DE RIEMANN
+% ============================================================
+
+% Categoría/conjunto de particiones.
+
+\newcommand{\Part}{\mathcal{P}}
+\newcommand{\Partab}{\mathcal{P}([a,b])}
+
+% Espacios de funciones.
+
+\newcommand{\Bounded}{\mathcal{B}}
+\newcommand{\Riemann}{\mathcal{R}}
+\newcommand{\Continuous}{\mathcal{C}}
+
+% Sumas de Darboux.
+
+\newcommand{\Lsum}[2]{L(#1,#2)}
+\newcommand{\Usum}[2]{U(#1,#2)}
+
+% Integral inferior y superior.
+% Se utiliza mathtools para evitar paquetes adicionales.
+
+\newcommand{\lowerint}{
+    \mathop{\underline{\int}}\nolimits
+}
+
+\newcommand{\upperint}{
+    \mathop{\overline{\int}}\nolimits
+}
+
+% Ejemplos:
+% \lowerint_a^b f(x)\dd x
+% \upperint_a^b f(x)\dd x
+
+% Funtores de aproximación.
+
+\newcommand{\Lf}{L_f}
+\newcommand{\Uf}{U_f}
+
+% Operador de integración.
+
+\newcommand{\IntOp}{\mathcal{I}}
+\newcommand{\IntLower}{\mathcal{I}_{-}}
+\newcommand{\IntUpper}{\mathcal{I}_{+}}
+
+% ============================================================
+% 11. SIMBOLOGÍA CATEGÓRICA
+% ============================================================
+
+% Categorías abstractas.
+
+\newcommand{\catA}{\mathcal{A}}
+\newcommand{\catB}{\mathcal{B}}
+\newcommand{\catC}{\mathcal{C}}
+\newcommand{\catD}{\mathcal{D}}
+\newcommand{\catE}{\mathcal{E}}
+\newcommand{\catF}{\mathcal{F}}
+\newcommand{\catP}{\mathcal{P}}
+
+% Categorías concretas.
+
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Cat}{\mathbf{Cat}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\Vect}{\mathbf{Vect}}
+\newcommand{\Pos}{\mathbf{Pos}}
+\newcommand{\Ord}{\mathbf{Ord}}
+
+% Categoría ordenada de los reales.
+
+\newcommand{\Rord}{(\mathbb{R},\leq)}
+
+% Categoría opuesta.
+
+\newcommand{\op}{\mathrm{op}}
+
+% Ejemplo: \catC^{\op}
+
+% Operadores categóricos.
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ob}{Ob}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\Lan}{Lan}
+\DeclareMathOperator{\Ran}{Ran}
+
+% Límites inductivos y proyectivos.
+
+\newcommand{\dirlim}{\varinjlim}
+\newcommand{\invlim}{\varprojlim}
+
+% Flechas especiales.
+
+\newcommand{\mono}{\hookrightarrow}
+\newcommand{\epi}{\twoheadrightarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\adj}{\dashv}
+\newcommand{\natto}{\Longrightarrow}
+
+% Sistemas de aproximación.
+
+\newcommand{\App}{\operatorname{App}}
+\newcommand{\IntCat}{\operatorname{Int}}
+\newcommand{\Fact}{\operatorname{Fact}}
+
+% ============================================================
+% 12. BIBLIOGRAFÍA
+% ============================================================
+
+\usepackage[
+    backend=biber,
+    style=alphabetic,
+    sorting=nyt,
+    maxbibnames=99
+]{biblatex}
+
+\addbibresource{referencias.bib}
+
+% ============================================================
+% 13. HIPERVÍNCULOS Y REFERENCIAS CRUZADAS
+% ============================================================
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=AcademicBlue,
+    citecolor=AcademicTeal,
+    urlcolor=AcademicBlue
+]{hyperref}
+
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\crefname{teorema}{teorema}{teoremas}
+\Crefname{teorema}{Teorema}{Teoremas}
+
+\crefname{proposicion}{proposición}{proposiciones}
+\Crefname{proposicion}{Proposición}{Proposiciones}
+
+\crefname{lema}{lema}{lemas}
+\Crefname{lema}{Lema}{Lemas}
+
+\crefname{corolario}{corolario}{corolarios}
+\Crefname{corolario}{Corolario}{Corolarios}
+
+\crefname{definicion}{definición}{definiciones}
+\Crefname{definicion}{Definición}{Definiciones}
+
+\crefname{ejemplo}{ejemplo}{ejemplos}
+\Crefname{ejemplo}{Ejemplo}{Ejemplos}
+
+\crefname{observacion}{observación}{observaciones}
+\crefname{problema}{problema}{problemas}
+\crefname{criterio}{criterio}{criterios}
+\crefname{ecuacion}{ecuación}{ecuaciones}
+
+% ============================================================
+% 14. DATOS DEL ENSAYO
+% ============================================================
+
+\newcommand{\Universidad}{
+    Universidad Autónoma de Yucatán
+}
+
+\newcommand{\Facultad}{
+    Facultad de Matemáticas
+}
+
+\newcommand{\Programa}{
+    Maestría en Ciencias Matemáticas
+}
+
+\newcommand{\Asignatura}{
+    Análisis Matemático
+}
+
+\newcommand{\TituloEnsayo}{
+    De la aproximación a la integración
+}
+
+\newcommand{\SubtituloEnsayo}{
+    Una lectura estructural de la integral de Riemann
+}
+
+\newcommand{\Autores}{
+    Nombre del autor o integrantes del equipo
+}
+
+\newcommand{\Profesor}{
+    Nombre del profesor
+}
+
+\newcommand{\FechaEntrega}{
+    Diciembre de 2026
+}
+
+\hypersetup{
+    pdftitle={De la aproximación a la integración},
+    pdfsubject={Integral de Riemann y teoría de categorías},
+    pdfauthor={\Autores}
+}
+
+% ============================================================
+% INICIO DEL DOCUMENTO
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% PORTADA
+% ============================================================
+
+\begin{titlepage}
+
+    \centering
+
+    {\large\scshape \Universidad\par}
+
+    \vspace{0.3cm}
+
+    {\large \Facultad\par}
+
+    \vspace{0.2cm}
+
+    {\normalsize \Programa\par}
+
+    \vspace{1.5cm}
+
+    % Para incorporar el logotipo institucional:
+    %
+    % \includegraphics[width=3cm]{logo-uady.png}
+    %
+    % \vspace{1cm}
+
+    {\color{AcademicBlue}\rule{\textwidth}{1pt}}
+
+    \vspace{0.6cm}
+
+    {\Huge\bfseries\color{AcademicBlue}
+        \TituloEnsayo\par}
+
+    \vspace{0.5cm}
+
+    {\Large\itshape
+        \SubtituloEnsayo\par}
+
+    \vspace{0.6cm}
+
+    {\color{AcademicBlue}\rule{\textwidth}{1pt}}
+
+    \vspace{1.5cm}
+
+    {\large Ensayo de Análisis Matemático\par}
+
+    \vspace{1.5cm}
+
+    \begin{tabular}{rl}
+        \textbf{Autores:} & \Autores \\[0.4cm]
+        \textbf{Asignatura:} & \Asignatura \\[0.4cm]
+        \textbf{Profesor:} & \Profesor
+    \end{tabular}
+
+    \vfill
+
+    {\large Mérida, Yucatán, México\par}
+
+    \vspace{0.3cm}
+
+    {\large \FechaEntrega\par}
+
+\end{titlepage}
+
+% ============================================================
+% RESUMEN
+% ============================================================
+
+\begin{abstract}
+
+En este ensayo se estudia la construcción de la integral
+de Riemann a partir de las sumas inferiores y superiores,
+siguiendo la exposición de Michael Spivak en los capítulos
+13 y 14 de su libro \textit{Cálculo}.
+
+Se analiza el papel de la continuidad en la integrabilidad
+de una función, así como las condiciones bajo las cuales
+la diferenciabilidad permite recuperar una función a partir
+de su función integral.
+
+Como complemento, se presenta una interpretación categórica
+de la construcción de Riemann, en la cual las particiones
+de un intervalo constituyen una categoría filtrada y las
+sumas de Darboux determinan sistemas de aproximación cuyos
+objetos universales coinciden precisamente cuando la función
+es integrable.
+
+% Modificar el resumen cuando se termine el ensayo.
+% Incluir los principales resultados obtenidos.
+
+\end{abstract}
+
+\noindent
+\textbf{Palabras clave:}
+Integral de Riemann, sumas de Darboux, continuidad,
+teorema fundamental del cálculo, categorías filtradas,
+límites y co-límites.
+
+\vspace{0.5cm}
+
+\tableofcontents
+
+\newpage
+
+% ============================================================
+% 1. INTRODUCCIÓN
+% ============================================================
+
+\section{Introducción}
+\label{sec:introduccion}
+
+La construcción de la integral de Riemann pone de manifiesto
+una idea fundamental del análisis matemático: la posibilidad
+de determinar una cantidad mediante la coincidencia de dos
+procesos de aproximación.
+
+En el capítulo 13 de \textcite{spivak1996}, esta idea se
+formaliza mediante las sumas inferiores y superiores
+asociadas a las particiones de un intervalo compacto.
+
+Posteriormente, en el capítulo 14, dicha construcción
+permite establecer una relación entre las operaciones
+de integración y diferenciación.
+
+\begin{preguntacentral}
+
+¿Cómo permite la coincidencia de dos sistemas de
+aproximación definir la integral de Riemann, y bajo qué
+condiciones es posible recuperar la función original
+mediante la diferenciación?
+
+\end{preguntacentral}
+La motivación de estudiar la integral mediante un lenguaje categórico no responde a una mera búsqueda de abstracción. Por una parte, esta interpretación proporciona un ejemplo concreto que permite comprender conceptos categóricos como los límites, los co-límites y las categorías filtradas. Por otra, permite plantear una cuestión de carácter estructural y epistemológico acerca de las matemáticas: ¿constituye una limitación otorgar al concepto de punto un carácter fundamental? ¿Es posible reconstruir teorías clásicas de las matemáticas sin presuponer la existencia de puntos como entidades primitivas?
+
+Esta inquietud puede relacionarse con una reflexión más general acerca del lenguaje y su papel en la constitución de aquello que comprendemos como realidad. El lenguaje, mediante su capacidad de abstracción, nos permite interpretar y estructurar nuestra experiencia; sin embargo, también puede llevarnos a atribuir una existencia independiente a conceptos que quizá sean emergentes de las relaciones que los constituyen.
+
+Un posible ejemplo de este fenómeno es la noción del \textit{yo discursivo}. Cabe preguntarse si aquello que identificamos como un yo dotado de una identidad propia y aislada no es, en realidad, una construcción emergente del proceso mediante el cual comprendemos la realidad y la organizamos a través del lenguaje. Desde esta perspectiva, resulta natural preguntarse si algo análogo puede ocurrir en las matemáticas con el concepto de punto: ¿es este una entidad fundamental o puede entenderse como una manifestación de estructuras y relaciones más generales?
+
+No se pretende establecer una equivalencia entre ambos fenómenos, sino utilizar esta analogía como motivación para cuestionar el carácter primitivo de ciertos conceptos matemáticos.
+
+Comprender un objeto exclusivamente desde un determinado marco conceptual puede limitar nuestra percepción de sus propiedades y de sus posibles relaciones con otros objetos. Por ello, estudiar una construcción matemática mediante diferentes lenguajes no constituye necesariamente una abstracción innecesaria, sino una oportunidad para ampliar nuestro entendimiento de dicha construcción.
+
+Asimismo, la búsqueda del conocimiento matemático no debería reducirse exclusivamente a su dimensión formal. Si bien el rigor resulta indispensable para establecer la validez de los resultados, el proceso de descubrimiento se encuentra también ligado a la intuición, la imaginación y la libertad de explorar ideas cuya utilidad o justificación todavía no se encuentra determinada. Exigir una justificación previa para toda exploración conceptual podría, en cierta medida, restringir las posibilidades del pensamiento creativo.
+
+Bajo estas consideraciones, proponemos estudiar la integral de Riemann desde una perspectiva categórica. El propósito no consiste en sustituir su construcción analítica, sino en identificar las estructuras que la hacen posible y determinar en qué medida estas dependen de la naturaleza particular de los objetos involucrados. En concreto, estudiaremos cómo el refinamiento de las particiones y la monotonía de las sumas inferiores y superiores permiten caracterizar la integrabilidad mediante propiedades universales.
+
+
+
+\newpage
+% ============================================================
+% 2. CONSTRUCCIÓN DE LA INTEGRAL DE RIEMANN
+% ============================================================
+\include{Sección 1}
+
+\newpage
+% ============================================================
+% 3. INTEGRABILIDAD Y DISCONTINUIDAD
+% ============================================================
+\include{Sección 2}
+\newpage
+
+% ============================================================
+% 5. PROPIEDADES DE LA INTEGRAL
+% ============================================================
+\include{Sección 4}
+\newpage
+% ============================================================
+% 6. TEOREMA FUNDAMENTAL DEL CÁLCULO
+% ============================================================
+\include{Sección 5}
+
+% ============================================================
+% 4. INTERPRETACIÓN CATEGÓRICA
+% ============================================================
+
+\include{Sección 3}
+% ============================================================
+% 7. APLICACIÓN A UN PROBLEMA y CONCLUSIONES
+% ============================================================
+\include{Sección 6}
+
+
+% ============================================================
+% BIBLIOGRAFÍA
+% ============================================================
+
+\newpage
+\nocite{*}
+\printbibliography[
+    heading=bibintoc,
+    title={Referencias bibliográficas}
+]
+
+% ============================================================
+% APÉNDICES OPCIONALES
+% ============================================================
+
+% \appendix
+%
+% \section{Preliminares de teoría de categorías}
+%
+% Trasladar aquí las definiciones categóricas
+% si la sección principal resulta demasiado extensa.
+
+\end{document}

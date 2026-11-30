@@ -1,0 +1,641 @@
+\label{sec:categorica}
+\section{La integral de Riemann desde un punto de vista categórico}
+
+Sea $[a,b]\subseteq \mathbb{R}$ un intervalo cerrado y
+consideremos la categoría de particiones de $[a,b]$, a la
+cual denotaremos por $\widehat{\mathcal{P}}[a,b]$.
+
+\begin{definicion}
+    La categoría de particiones de $[a,b]$, denotada por
+    $\widehat{\mathcal{P}}[a,b]$, está determinada por los
+    siguientes datos:
+
+    \begin{itemize}
+        \item \textbf{Objetos:} las particiones $P$ del
+        intervalo $[a,b]$.
+
+        \item \textbf{Morfismos:} dadas dos particiones
+        $P,Q\in\widehat{\mathcal{P}}[a,b]$, existe un único
+        morfismo
+        \[
+            P\longrightarrow Q
+        \]
+        si y solo si $P\leq Q$, es decir, si $Q$ es un
+        refinamiento de $P$.
+    \end{itemize}
+\end{definicion}
+
+Veamos que $\widehat{\mathcal{P}}[a,b]$ es, en efecto,
+una categoría.
+
+En primer lugar, como $P\leq P$ para toda partición
+$P\in\widehat{\mathcal{P}}[a,b]$, existe un único
+morfismo identidad
+\[
+    1_P:P\longrightarrow P.
+\]
+
+Por otro lado, si $P\leq Q$ y $Q\leq R$, entonces,
+por la transitividad de la relación de refinamiento,
+se tiene que $P\leq R$. Por lo tanto, dados los
+morfismos
+\[
+    P\xrightarrow{f}Q\xrightarrow{h}R,
+\]
+existe un único morfismo
+\[
+    h\circ f:P\longrightarrow R,
+\]
+lo que garantiza la existencia de la composición.
+
+Ahora bien, consideremos los morfismos
+\[
+\begin{tikzcd}
+    P \arrow[r,"f"] &
+    Q \arrow[r,"h"] &
+    R \arrow[r,"g"] &
+    S.
+\end{tikzcd}
+\]
+
+Por una parte, tenemos los morfismos
+\[
+    h\circ f:P\longrightarrow R,
+    \qquad
+    g:R\longrightarrow S,
+\]
+cuya composición determina el morfismo
+\[
+    g\circ(h\circ f):P\longrightarrow S.
+\]
+
+Por otra parte, tenemos los morfismos
+\[
+    f:P\longrightarrow Q,
+    \qquad
+    g\circ h:Q\longrightarrow S,
+\]
+cuya composición determina el morfismo
+\[
+    (g\circ h)\circ f:P\longrightarrow S.
+\]
+
+Como existe a lo más un morfismo entre cualesquiera
+dos objetos de $\widehat{\mathcal{P}}[a,b]$, se sigue que
+\[
+    g\circ(h\circ f)=(g\circ h)\circ f.
+\]
+
+Análogamente, por la unicidad de los morfismos,
+para todo $f:P\longrightarrow Q$ se tiene que
+\[
+    f\circ 1_P=f=1_Q\circ f.
+\]
+
+En consecuencia, $\widehat{\mathcal{P}}[a,b]$ es una
+categoría.
+
+\begin{proposicion}
+    La categoría de particiones
+    $\widehat{\mathcal{P}}[a,b]$ es una categoría
+    filtrante.
+\end{proposicion}
+
+\begin{proof}
+    Veamos que se satisfacen las tres condiciones
+    que caracterizan a una categoría filtrante.
+
+    \begin{enumerate}
+        \item La categoría es no vacía, pues
+        \[
+            P_0=\{a,b\}
+        \]
+        es una partición del intervalo $[a,b]$.
+
+        \item Dados dos objetos
+        $P,Q\in\widehat{\mathcal{P}}[a,b]$,
+        consideremos la partición
+        \[
+            R=P\cup Q.
+        \]
+
+        Como $R$ es un refinamiento tanto de $P$
+        como de $Q$, se tiene que
+        \[
+            P\leq R
+            \qquad\text{y}\qquad
+            Q\leq R.
+        \]
+
+        En consecuencia, existen los morfismos
+        \[
+        \begin{tikzcd}
+            P \arrow[dr] & \\
+            & R \\
+            Q \arrow[ur] &
+        \end{tikzcd}
+        \]
+
+        \item Dados dos morfismos paralelos
+        \[
+        \begin{tikzcd}
+            P \arrow[r,shift left=0.6ex,"f"]
+              \arrow[r,shift right=0.6ex,"g"'] &
+            Q,
+        \end{tikzcd}
+        \]
+        como $\widehat{\mathcal{P}}[a,b]$ es una
+        categoría asociada a un conjunto parcialmente
+        ordenado, existe a lo más un morfismo entre
+        cualesquiera dos objetos.
+
+        Por lo tanto, $f=g$ y basta considerar el
+        morfismo identidad
+        \[
+            1_Q:Q\longrightarrow Q
+        \]
+        para obtener que
+        \[
+            1_Q\circ f=1_Q\circ g.
+        \]
+    \end{enumerate}
+
+    En consecuencia, $\widehat{\mathcal{P}}[a,b]$
+    es una categoría filtrante.
+\end{proof}
+
+\begin{corolario}
+    La categoría
+    $\widehat{\mathcal{P}}[a,b]^{\mathrm{op}}$
+    es cofiltrante.
+\end{corolario}
+
+\begin{proof}
+    Se sigue inmediatamente de la proposición
+    anterior, por dualidad.
+\end{proof}
+
+Consideremos ahora la categoría $\mathbb{R}_{\leq}$,
+cuyos objetos son los números reales y cuyos morfismos
+están determinados por la relación de orden usual.
+Es decir,
+\[
+    \operatorname{Hom}_{\mathbb{R}_{\leq}}(r,s)
+    =
+    \begin{cases}
+        \{\ast\}, & \text{si } r\leq s,\\
+        \varnothing, & \text{en otro caso}.
+    \end{cases}
+\]
+
+En particular, existe un único morfismo
+$r\longrightarrow s$ si y solo si $r\leq s$.
+
+Sea $f:[a,b]\longrightarrow\mathbb{R}$ una función
+acotada. Definimos los funtores
+\[
+    L(f,-):
+    \widehat{\mathcal{P}}[a,b]
+    \longrightarrow
+    \mathbb{R}_{\leq}
+\]
+y
+\[
+    U(f,-):
+    \widehat{\mathcal{P}}[a,b]^{\mathrm{op}}
+    \longrightarrow
+    \mathbb{R}_{\leq},
+\]
+de la siguiente manera.
+
+Dada una partición
+\[
+    P=\{a=x_0<x_1<\cdots<x_n=b\},
+\]
+definimos
+\[
+    L(f,P)=\sum_{i=1}^{n}m_i(x_i-x_{i-1}),
+\]
+donde
+\[
+    m_i=\inf_{x\in[x_{i-1},x_i]}f(x),
+\]
+para todo $i\in\{1,\ldots,n\}$.
+
+Análogamente, definimos
+\[
+    U(f,P)=\sum_{i=1}^{n}M_i(x_i-x_{i-1}),
+\]
+donde
+\[
+    M_i=\sup_{x\in[x_{i-1},x_i]}f(x),
+\]
+para todo $i\in\{1,\ldots,n\}$.
+
+Como se cumple que, si $P\leq Q$, entonces
+\[
+    L(f,P)\leq L(f,Q)
+\]
+y
+\[
+    U(f,Q)\leq U(f,P),
+\]
+se tienen las siguientes asignaciones entre morfismos:
+\[
+\begin{tikzcd}
+    P \arrow[r] & Q
+\end{tikzcd}
+\quad\longmapsto\quad
+\begin{tikzcd}
+    L(f,P) \arrow[r] & L(f,Q)
+\end{tikzcd}
+\]
+y
+\[
+\begin{tikzcd}
+    Q \arrow[r] & P
+\end{tikzcd}
+\quad\longmapsto\quad
+\begin{tikzcd}
+    U(f,Q) \arrow[r] & U(f,P).
+\end{tikzcd}
+\]
+
+En la segunda asignación, el morfismo
+$Q\longrightarrow P$ se considera en la categoría
+opuesta $\widehat{\mathcal{P}}[a,b]^{\mathrm{op}}$.
+
+La preservación de las identidades y de la composición
+se sigue de la unicidad de los morfismos en
+$\mathbb{R}_{\leq}$, lo que garantiza la funtorialidad
+de $L(f,-)$ y $U(f,-)$.
+
+
+\subsection{Límites y colímites en la categoría de los
+números reales}
+
+Consideremos una categoría pequeña $\mathcal{J}$ y
+un funtor
+\[
+    F:\mathcal{J}\longrightarrow\mathbb{R}_{\leq}.
+\]
+
+La siguiente proposición nos permite caracterizar
+los límites y colímites de dicho funtor en términos
+del ínfimo y del supremo, respectivamente.
+
+\begin{proposicion}
+    Sea
+    \[
+        F:\mathcal{J}\longrightarrow\mathbb{R}_{\leq}
+    \]
+    un funtor. Entonces, siempre que existan los
+    respectivos extremos en $\mathbb{R}$, se tiene que
+    \[
+        \operatorname*{colim}_{j\in\mathcal{J}}F(j)
+        =
+        \sup_{j\in\mathcal{J}}F(j)
+    \]
+    y
+    \[
+        \lim_{j\in\mathcal{J}}F(j)
+        =
+        \inf_{j\in\mathcal{J}}F(j).
+    \]
+\end{proposicion}
+
+\begin{proof}
+    Supongamos que existe
+    \[
+        s:=\sup_{j\in\mathcal{J}}F(j).
+    \]
+
+    Por definición de supremo, para todo objeto
+    $j\in\mathcal{J}$ se tiene que
+    \[
+        F(j)\leq s.
+    \]
+
+    En consecuencia, existe un único morfismo
+    \[
+        \iota_j:F(j)\longrightarrow s.
+    \]
+
+    Además, para todo morfismo
+    $\alpha:j\longrightarrow k$ en $\mathcal{J}$,
+    el siguiente diagrama conmuta:
+    \[
+    \begin{tikzcd}
+        F(j) \arrow[rr,"F(\alpha)"]
+             \arrow[dr,"\iota_j"'] & &
+        F(k) \arrow[dl,"\iota_k"] \\
+        & s &
+    \end{tikzcd}
+    \]
+    pues existe a lo más un morfismo entre cualesquiera
+    dos objetos de $\mathbb{R}_{\leq}$.
+
+    Por lo tanto, la familia de morfismos
+    \[
+        \{\iota_j:F(j)\longrightarrow s\}_{j\in\mathcal{J}}
+    \]
+    determina un cocono sobre el funtor $F$.
+
+    Veamos que satisface la propiedad universal
+    del colímite.
+
+    Sea $r\in\mathbb{R}_{\leq}$ un objeto equipado con
+    una familia de morfismos
+    \[
+        \{\varphi_j:F(j)\longrightarrow r\}_{j\in\mathcal{J}}
+    \]
+    que determina un cocono sobre $F$.
+
+    La existencia de estos morfismos implica que
+    \[
+        F(j)\leq r
+        \qquad
+        \text{para todo }j\in\mathcal{J}.
+    \]
+
+    Luego, $r$ es una cota superior de la familia
+    $\{F(j)\}_{j\in\mathcal{J}}$. Por definición
+    de supremo, se tiene que
+    \[
+        s=\sup_{j\in\mathcal{J}}F(j)\leq r.
+    \]
+
+    En consecuencia, existe un único morfismo
+    \[
+        u:s\longrightarrow r
+    \]
+    tal que el siguiente diagrama conmuta:
+    \[
+    \begin{tikzcd}
+        F(j) \arrow[r,"\iota_j"]
+             \arrow[dr,"\varphi_j"'] &
+        s \arrow[d,dashed,"u"] \\
+        & r.
+    \end{tikzcd}
+    \]
+
+    Es decir,
+    \[
+        u\circ\iota_j=\varphi_j
+        \qquad
+        \text{para todo }j\in\mathcal{J}.
+    \]
+
+    Por lo tanto, $s$ satisface la propiedad universal
+    del colímite y, en consecuencia,
+    \[
+        \boxed{
+            \operatorname*{colim}_{j\in\mathcal{J}}F(j)
+            =
+            \sup_{j\in\mathcal{J}}F(j).
+        }
+    \]
+
+    Análogamente, mediante el argumento dual, se obtiene
+    que
+    \[
+        \boxed{
+            \lim_{j\in\mathcal{J}}F(j)
+            =
+            \inf_{j\in\mathcal{J}}F(j).
+        }
+    \]
+\end{proof}
+
+
+\subsection{Caracterización categórica de la
+integrabilidad de Riemann}
+
+En nuestro caso particular, la categoría de índices
+del funtor $L(f,-)$ es
+$\widehat{\mathcal{P}}[a,b]$, mientras que la categoría
+de índices del funtor $U(f,-)$ es
+$\widehat{\mathcal{P}}[a,b]^{\mathrm{op}}$.
+
+Por la proposición anterior, se tiene que
+\begin{equation}
+    \left\{
+    \begin{aligned}
+        \operatorname*{colim}_{P\in
+        \widehat{\mathcal{P}}[a,b]}L(f,P)
+        &=
+        \sup_{P\in\widehat{\mathcal{P}}[a,b]}L(f,P),
+        \\[0.3cm]
+        \lim_{P\in\widehat{\mathcal{P}}[a,b]}L(f,P)
+        &=
+        \inf_{P\in\widehat{\mathcal{P}}[a,b]}L(f,P).
+    \end{aligned}
+    \right.
+    \tag{I}
+\end{equation}
+
+Análogamente,
+\begin{equation}
+    \left\{
+    \begin{aligned}
+        \operatorname*{colim}_{P\in
+        \widehat{\mathcal{P}}[a,b]^{\mathrm{op}}}U(f,P)
+        &=
+        \sup_{P\in\widehat{\mathcal{P}}[a,b]}U(f,P),
+        \\[0.3cm]
+        \lim_{P\in
+        \widehat{\mathcal{P}}[a,b]^{\mathrm{op}}}U(f,P)
+        &=
+        \inf_{P\in\widehat{\mathcal{P}}[a,b]}U(f,P).
+    \end{aligned}
+    \right.
+    \tag{II}
+\end{equation}
+
+En particular, los respectivos límites y colímites
+existen, pues $f$ es una función acotada y la categoría
+de particiones es no vacía.
+
+Por otro lado, por las propiedades de las sumas
+inferiores y superiores de Riemann, sabemos que
+\[
+    L(f,P)\leq U(f,Q)
+\]
+para cualesquiera particiones
+$P,Q\in\widehat{\mathcal{P}}[a,b]$.
+
+En efecto, si consideramos el refinamiento común
+$R=P\cup Q$, entonces
+\[
+    L(f,P)\leq L(f,R)\leq U(f,R)\leq U(f,Q).
+\]
+
+En consecuencia, para cualesquiera particiones
+$P$ y $Q$, existe un único morfismo
+\[
+    L(f,P)\longrightarrow U(f,Q).
+\]
+
+Para simplificar la notación, escribiremos
+\[
+    L_f:=L(f,-),
+    \qquad
+    U_f:=U(f,-).
+\]
+
+Fijada una partición $P$, la familia de morfismos
+\[
+    \{L_f(P)\longrightarrow U_f(Q)\}_{
+    Q\in\widehat{\mathcal{P}}[a,b]^{\mathrm{op}}}
+\]
+determina un cono sobre el funtor $U_f$.
+
+Por la propiedad universal del límite, existe un único
+morfismo
+\[
+    \lambda_P:L_f(P)\longrightarrow\lim U_f
+\]
+tal que el siguiente diagrama conmuta:
+\[
+\begin{tikzcd}
+    L_f(P)
+        \arrow[rr]
+        \arrow[dr,dashed,"\lambda_P"'] & &
+    U_f(Q) \\
+    & \lim U_f \arrow[ur,"\pi_Q"'] &
+\end{tikzcd}
+\]
+
+Esto ocurre para toda partición
+$P\in\widehat{\mathcal{P}}[a,b]$.
+
+Luego, la familia de morfismos
+\[
+    \{\lambda_P:L_f(P)\longrightarrow\lim U_f\}_{
+    P\in\widehat{\mathcal{P}}[a,b]}
+\]
+determina un cocono sobre el funtor $L_f$.
+
+Por lo tanto, por la propiedad universal del colímite,
+existe un único morfismo
+\[
+    \eta_f:
+    \operatorname{colim}L_f
+    \longrightarrow
+    \lim U_f,
+\]
+tal que el siguiente diagrama conmuta:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+    L_f(P)
+        \arrow[r]
+        \arrow[d,"\iota_P"']
+        \arrow[dr,"\lambda_P"] &
+    U_f(Q) \\
+    \operatorname{colim}L_f
+        \arrow[r,dashed,"\eta_f"'] &
+    \lim U_f
+        \arrow[u,"\pi_Q"']
+\end{tikzcd}
+\]
+
+De esta manera, obtenemos un morfismo canónico
+\[
+    \boxed{
+        \eta_f:
+        \operatorname{colim}L_f
+        \longrightarrow
+        \lim U_f.
+    }
+\]
+
+Este morfismo nos permite caracterizar la integrabilidad
+de Riemann en términos puramente categóricos, como se
+establece en la siguiente proposición.
+
+\begin{proposicion}
+    Sea $f:[a,b]\longrightarrow\mathbb{R}$ una función
+    acotada. Entonces $f$ es integrable en el sentido
+    de Riemann si y solo si el morfismo canónico
+    \[
+        \eta_f:
+        \operatorname{colim}L_f
+        \longrightarrow
+        \lim U_f
+    \]
+    es un isomorfismo en la categoría
+    $\mathbb{R}_{\leq}$.
+
+    En tal caso,
+    \[
+        \boxed{
+            \int_a^b f(x)\,dx
+            =
+            \operatorname{colim}L_f
+            =
+            \lim U_f.
+        }
+    \]
+\end{proposicion}
+
+\begin{proof}
+    Por definición, una función acotada
+    $f:[a,b]\longrightarrow\mathbb{R}$ es integrable
+    en el sentido de Riemann si y solo si
+    \[
+        \sup_{P\in\widehat{\mathcal{P}}[a,b]}L(f,P)
+        =
+        \inf_{P\in\widehat{\mathcal{P}}[a,b]}U(f,P).
+    \]
+
+    Por las caracterizaciones de los límites y
+    colímites en la categoría $\mathbb{R}_{\leq}$,
+    esta igualdad es equivalente a
+    \[
+        \operatorname{colim}L_f=\lim U_f.
+    \]
+
+    Ahora bien, como $\mathbb{R}_{\leq}$ es una categoría
+    asociada a un conjunto parcialmente ordenado,
+    dos objetos $r,s\in\mathbb{R}_{\leq}$ son isomorfos
+    si y solo si $r=s$.
+
+    En efecto, la existencia de un isomorfismo
+    $r\longrightarrow s$ implica la existencia de
+    los morfismos
+    \[
+        r\longrightarrow s
+        \qquad\text{y}\qquad
+        s\longrightarrow r.
+    \]
+
+    Por lo tanto,
+    \[
+        r\leq s
+        \qquad\text{y}\qquad
+        s\leq r,
+    \]
+    de donde, por la antisimetría de la relación de
+    orden, se concluye que $r=s$.
+
+    En consecuencia, $f$ es integrable en el sentido
+    de Riemann si y solo si
+    \[
+        \eta_f:
+        \operatorname{colim}L_f
+        \longrightarrow
+        \lim U_f
+    \]
+    es un isomorfismo.
+
+    En tal caso, por definición de la integral de
+    Riemann, se tiene que
+    \[
+        \int_a^b f(x)\,dx
+        =
+        \operatorname{colim}L_f
+        =
+        \lim U_f.
+    \]
+\end{proof}
+
